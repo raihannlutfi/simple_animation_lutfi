@@ -14,7 +14,7 @@ class _AnimatedContainerWidgetState extends State<AnimatedContainerWidget> {
 
   void _increaseWidth() {
     setState(() {
-      _width = _width == 100 ? 300 : 100;
+      _width = _width >= 350 ? 100 : _width + 50;
     });
   }
 
@@ -22,16 +22,27 @@ class _AnimatedContainerWidgetState extends State<AnimatedContainerWidget> {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeInOut,
-          color: Colors.yellow,
-          height: _height,
-          width: _width,
-          child: TextButton(
-            onPressed: _increaseWidth,
-            child: const Text('Tap to\nExtend'),
-          ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 500),
+              curve: Curves.easeInOut,
+              color: Colors.yellow,
+              height: _height,
+              width: _width,
+              child: TextButton(
+                onPressed: _increaseWidth,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('Tap to\nExtend'),
+                    Text('${_width.toInt()} px'),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );
